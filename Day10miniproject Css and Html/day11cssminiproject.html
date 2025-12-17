@@ -1,0 +1,443 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <style> 
+    /*mini project 1*/
+     .fab-container {
+  position: fixed;
+  bottom: 30px;
+  right: 30px;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+}
+.fab {
+  width: 60px;
+  height: 60px;
+  border-radius: 50%;
+  background-color: #ff4081;
+  color: white;
+  border: none;
+  font-size: 30px;
+  cursor: pointer;
+  box-shadow: 0 4px 6px rgba(0,0,0,0.3);
+  transition: transform 0.3s;
+}
+.fab:hover {
+  transform: scale(1.1);
+}
+.fab-options {
+  display: flex;
+  flex-direction: column;
+  margin-bottom: 10px;
+  opacity: 0;
+  pointer-events: none;
+  transition: all 0.3s;
+}
+.fab-mini {
+  width: 40px;
+  height: 40px;
+  margin-bottom: 10px;
+  border-radius: 50%;
+  background-color: #6200ea;
+  color: white;
+  border: none;
+  cursor: pointer;
+  box-shadow: 0 3px 5px rgba(0,0,0,0.2);
+  font-size: 18px;
+  opacity: 0;
+  transform: translateY(20px);
+  transition: all 0.3s;
+}
+.fab-container.active .fab-options {
+  opacity: 1;
+  pointer-events: auto;
+}
+.fab-container.active .fab-mini {
+  opacity: 1;
+  transform: translateY(0);
+}
+/* mini project2*/
+.hero {
+  position: relative;
+  width: 100%;
+  height: 80vh;
+  overflow: hidden;
+ 
+}
+.hero-image {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+   background-image:"roseflower.jpeg";
+}
+.overlay {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  text-align: center;
+  color: white;
+  background-color: rgba(0, 0, 0, 0.4); 
+  padding: 20px 40px;
+  border-radius: 10px;
+}
+.hero-heading {
+  margin: 0 0 10px;
+  font-size: larger;
+}
+.hero-para {
+  margin: 0 0 20px;
+  font-size:28px;
+}
+.hero-btn {
+  padding: 10px 20px;
+  font-size: 1rem;
+  border: none;
+  border-radius: 5px;
+  background-color: #ff4081;
+  color: white;
+  cursor: pointer;
+  transition: background-color 0.3s;
+}
+.hero-btn:hover {
+  background-color: #e91e63;
+}
+/* mini project 3*/
+ nav {
+            position: sticky;     
+            top: 0;              
+            background: #333;
+            padding: 15px;
+            color: white;
+            z-index: 1000;       
+        }
+        nav ul {
+            margin: 0;
+            padding: 0;
+            display: flex;
+            gap: 20px;
+            list-style: none;
+        }
+        nav a {
+            color: white;
+            text-decoration: none;
+            font-weight: bold;
+        }
+        nav a:hover {
+            color: yellow;
+        }
+        .section {
+            height: 100vh;
+            padding: 40px;
+            font-size: 30px;
+        }
+        #home { background: #ffecd1; }
+        #about { background: #d7f7ff; }
+        #services { background: #ffe4f2; }
+        #contact { background: #e2ffd9; }
+        /* mini project 5*/
+        .container4{
+             font-family: Arial, sans-serif;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            background: #f4f4f4;
+        }
+         .tooltip-container {
+            position: relative;      
+            display: inline-block;
+        }
+        .btn {
+            padding: 12px 20px;
+            background: #007bff;
+            color: white;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            font-size: 16px;
+        }
+        .tooltip-text {
+            position: absolute;    
+            bottom: 130%;           
+            left: 50%;
+            transform: translateX(-50%);
+            background: #333;
+            color: #fff;
+            padding: 8px 12px;
+            border-radius: 5px;
+            white-space: nowrap;
+            font-size: 14px;
+            opacity: 0;
+            pointer-events: none;
+            transition: opacity 0.3s ease;
+        }
+        .tooltip-text::after {
+            content: "";
+            position: absolute;
+            top: 100%;              
+            left: 50%;
+            transform: translateX(-50%);
+            border-width: 6px;
+            border-style: solid;
+            border-color: #333 transparent transparent transparent;
+        }
+        .tooltip-container:hover .tooltip-text {
+            opacity: 1;
+        }
+        .overlay {
+            position: fixed;          
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.6);
+            display: none;            
+            justify-content: center;
+            align-items: center;
+            z-index: 999;             
+        }
+        .modal {
+            position: fixed;         
+            background: #fff;
+            width: 350px;
+            padding: 25px;
+            border-radius: 8px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.3);
+            z-index: 1000;           
+            display: none;
+        }
+
+        .modal h2 {
+            margin-top: 0;
+        }
+        .close-btn {
+            position: absolute;       
+            top: 10px;
+            right: 15px;
+            font-size: 22px;
+            cursor: pointer;
+        }
+        .modal input {
+            width: 100%;
+            padding: 10px;
+            margin: 8px 0;
+            font-size: 15px;
+        }
+        .modal button {
+            width: 100%;
+            padding: 10px;
+            margin-top: 10px;
+            background: #007bff;
+            color: white;
+            border: none;
+            border-radius: 5px;
+            font-size: 16px;
+            cursor: pointer;
+        }
+        .open-btn {
+            padding: 12px 20px;
+            background: #28a745;
+            color: white;
+            border: none;
+            cursor: pointer;
+            border-radius: 5px;
+            font-size: 16px;
+            margin: 50px;
+        }
+        /* mini project 7*/
+        .help-widget {
+            position: fixed;
+            bottom: 20px;
+            right: 20px;
+            z-index: 999;
+        }
+        .help-btn {
+            width: 60px;
+            height: 60px;
+            background: #007bff;
+            color: #fff;
+            border-radius: 50%;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-size: 30px;
+            cursor: pointer;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.2);
+            position: relative;
+        }
+        .chat-box {
+            position: absolute;
+            bottom: 70px;
+            right: 0;
+            width: 260px;
+            background: #fff;
+            padding: 15px;
+            border-radius: 10px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.3);
+            opacity: 0;
+            transform: scale(0);
+            transform-origin: bottom right;
+            transition: 0.3s ease;
+        }
+        .help-widget:hover .chat-box {
+            opacity: 1;
+            transform: scale(1);
+        }
+        .chat-header {
+            font-weight: bold;
+            margin-bottom: 10px;
+        }
+        /* mini project 8*/
+        .container3{
+            font-family: Arial, sans-serif;
+            background: #f4f4f4;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+        }
+        .img-container {
+            position: relative;       
+            width: 350px;
+            overflow: hidden;
+            border-radius: 10px;
+            cursor: pointer;
+        }
+        .img-container img {
+            width: 100%;
+            display: block;
+        }
+        .caption {
+            position: absolute;       
+            bottom: 0;
+            left: 0;
+            width: 100%;
+            padding: 15px;
+            background: rgba(0, 0, 0, 0.6);
+            color: white;
+            font-size: 20px;
+            opacity: 0;             
+            transition: opacity 0.3s ease; 
+        }
+        .img-container:hover .caption {
+            opacity: 1;
+        }
+    </style>
+   
+
+</head>
+<body>
+    <h1>Mini Project 1 : Floating Action Button</h1>
+    <div class="fab-container">
+    <button class="fab" id="main-fab">+</button>
+    <div class="fab-options">
+      <button class="fab-mini" title="Action 1">A</button>
+      <button class="fab-mini" title="Action 2">B</button>
+      <button class="fab-mini" title="Action 3">C</button>
+    </div>
+  </div><hr>
+  <h1>Mini Project 2 : Hero Section with Overlay
+Description: Overlays are used in hero sections to display text or buttons on top of
+images or videos.
+Requirements:
+ Use position: relative for the parent container.
+ Use position: absolute for the overlay to center it inside the container</h1>
+ <section class="hero">
+      <h1 class="hero-heading">Welcome to Our Website</h1>
+      <p class="hero-para">Discover amazing content and experiences</p>
+      <button class="hero-btn">Get Started</button>
+    </div><hr>
+    <h1>Mini Project 3: Sticky Navigation Bar
+Description: Sticky navigation bars are commonly used to keep the menu visible at the
+top of the page when scrolling.
+Requirements:
+• Use position: sticky to create a navigation bar that sticks to the top of the
+viewport.
+• Add sections to scroll and demonstrate the sticky behavior.</h1>
+<nav>
+        <ul>
+            <li><a href="#home">Home</a></li>
+            <li><a href="#about">About</a></li>
+            <li><a href="#services">Services</a></li>
+            <li><a href="#contact">Contact</a></li>
+        </ul>
+    </nav>
+
+    <div id="home" class="section">Home Section</div>
+    <div id="about" class="section">About Section</div>
+    <div id="services" class="section">Services Section</div>
+    <div id="contact" class="section">Contact Section</div><hr>
+   <h1>Mini Project 4 : Notification Badge
+Description: Notification badges are used to show the number of unread messages,
+notifications, or alerts.
+Requirements:
+• Use position: absolute to place a small badge near the corner of an icon.
+• Use position: relative on the parent element to create the positioning
+context.</h1> 
+<h1>Mini Project 5: Tooltip on Hover
+Description: Display a tooltip when hovering over an icon or button.
+Requirements:
+ Use position: relative on the icon/button.
+ Use position: absolute for the tooltip, positioned above or beside.
+ Use ::after pseudo-element optionally to make arrow tip.</h1>
+<div class="container4">
+ <div class="tooltip-container">
+        <button class="btn">Hover Me</button>
+        <div class="tooltip-text">This is a tooltip!</div>
+    </div>
+    </div><hr>
+<h1>Mini Project 6: Login Modal with Overlay
+Description: Create a popup login form that appears over a dark transparent
+background.
+Requirements:
+ Use position: fixed to center the modal in the screen.
+ Use position: absolute inside modal for close (X) button.
+ Add z-index to keep modal on top of overlay.</h1>
+<button class="open-btn" onclick="openModal()">Open Login Form</button>
+    <div class="overlay" id="overlay"></div>
+    <div class="modal" id="modal">
+        <span class="close-btn" onclick="closeModal()">&times;</span>
+        <h2>Login</h2>
+
+        <input type="text" placeholder="Username">
+        <input type="password" placeholder="Password">
+
+        <button>Login</button>
+    </div><hr>
+<h1>Mini Project 7: Floating Help Widget
+Description: Add a small circular help/chat icon that floats at the bottom-right corner of
+the page.
+Requirements:
+ Use position: fixed; bottom: 20px; right: 20px.
+ On click, open a small box using position: absolute within the fixed button
+container.
+ Optional animation using transform or scale.</h1>
+ <div class="help-widget">
+        <div class="help-btn">?</div>
+
+        <div class="chat-box">
+            <div class="chat-header">Need Help?</div>
+            <p>How can I assist you today?</p>
+        </div>
+    </div><hr>
+    <h1>Mini Project 8: Image Caption Overlay on Hover
+Description: Show a text caption over an image only on hover.
+Requirements:
+ Use position: relative on image wrapper.
+ Add position: absolute caption hidden by default (opacity: 0), shown on hover.
+ Add transition for smooth effect.
+</h1>
+<div class="container3">
+     <div class="img-container">
+        <img src="earbuds.jpeg" alt="Sample Image">
+        <div class="caption">Beautiful Landscape</div>
+    </div>
+</div>
+</body>
+</html>

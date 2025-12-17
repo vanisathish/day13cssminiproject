@@ -1,0 +1,762 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-sRIl4kxILFvY47J16cr9ZwB07vP4J8+LH7qKQnuqkuIAvNWLzeN8tE5YBujZqJLB" crossorigin="anonymous">
+    <style>
+        .container {
+  width: 400px;
+  background: #ffffff;
+  padding: 30px;
+  border-radius: 10px;
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.1);
+}
+
+.container h2 {
+  text-align: center;
+  margin-bottom: 20px;
+}
+
+.progress-container {
+  width: 100%;
+  height: 25px;
+  background: #e0e0e0;
+  border-radius: 20px;
+  overflow: hidden;
+}
+
+.progress-bar {
+  height: 100%;
+  width: 0;
+  background: linear-gradient(90deg, #00c6ff, #0072ff);
+  border-radius: 20px;
+  animation: progress 3s ease-in-out forwards;
+  position: relative;
+}
+
+.progress-bar span {
+  position: absolute;
+  right: 10px;
+  color: #fff;
+  font-size: 14px;
+  line-height: 25px;
+}
+
+/* Animation */
+@keyframes progress {
+  from {
+    width: 0;
+  }
+  to {
+    width: 70%;
+  }
+}
+
+/* mini project 2*/
+/* Header */
+.header {
+  text-align: center;
+  padding: 60px 20px;
+}
+
+.header h1 {
+  font-size: 2.5rem;
+}
+
+.header p {
+  margin: 15px 0;
+}
+
+/* Buttons */
+.btn {
+  padding: 12px 30px;
+  border: none;
+  background: #fff;
+  color: #333;
+  border-radius: 30px;
+  cursor: pointer;
+  transition: transform 0.3s, box-shadow 0.3s;
+}
+
+.btn:hover {
+  transform: translateY(-5px) scale(1.05);
+  box-shadow: 0 10px 20px rgba(0,0,0,0.3);
+}
+
+.secondary {
+  background: transparent;
+  border: 2px solid #fff;
+  color: #fff;
+  text-decoration: none;
+}
+
+/* Hero Section */
+.hero {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  padding: 50px 20px;
+  gap: 30px;
+}
+
+.hero img {
+  width: 320px;
+  border-radius: 20px;
+  filter: brightness(90%) contrast(110%);
+  transition: filter 0.3s, transform 0.3s;
+}
+
+.hero img:hover {
+  filter: brightness(110%);
+  transform: scale(1.05);
+}
+
+/* Glass Card */
+.glass-card {
+  max-width: 350px;
+  padding: 30px;
+  border-radius: 20px;
+  background: rgba(255,255,255,0.15);
+  backdrop-filter: blur(10px);
+  box-shadow: 0 8px 32px rgba(0,0,0,0.3);
+}
+
+/* Tooltip */
+.tooltip {
+  margin: 20px 0;
+  position: relative;
+  display: inline-block;
+  cursor: pointer;
+}
+
+.tooltip-text {
+  position: absolute;
+  bottom: 130%;
+  left: 50%;
+  transform: translateX(-50%);
+  background: #000;
+  padding: 6px 10px;
+  border-radius: 6px;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.3s, transform 0.3s;
+}
+
+.tooltip:hover .tooltip-text {
+  opacity: 1;
+  transform: translate(-50%, -5px);
+}
+
+/* Modal */
+.modal {
+  position: fixed;
+  inset: 0;
+  background: rgba(0,0,0,0.6);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.4s;
+}
+
+.modal:target {
+  opacity: 1;
+  pointer-events: auto;
+}
+
+.modal-content {
+  background: #fff;
+  color: #333;
+  padding: 30px;
+  border-radius: 15px;
+  width: 300px;
+  text-align: center;
+  animation: scaleUp 0.4s ease;
+}
+
+.close {
+  position: absolute;
+  top: 20px;
+  right: 30px;
+  text-decoration: none;
+  font-size: 30px;
+  color: #fff;
+}
+
+/* Modal Animation */
+@keyframes scaleUp {
+  from {
+    transform: scale(0.7);
+    opacity: 0;
+  }
+  to {
+    transform: scale(1);
+    opacity: 1;
+  }
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+  .hero {
+    flex-direction: column;
+  }
+}
+/*mini priject 4*/
+.skills {
+  margin-top: 120px;
+  width: 400px;
+  background: #fff;
+  padding: 30px;
+  border-radius: 12px;
+  box-shadow: 0 8px 20px rgba(0,0,0,0.1);
+}
+
+.skills h2 {
+  text-align: center;
+  margin-bottom: 25px;
+}
+
+.skill {
+  margin-bottom: 20px;
+}
+
+.skill span {
+  font-weight: bold;
+  display: block;
+  margin-bottom: 8px;
+}
+
+.bar {
+  height: 20px;
+  background: #e0e0e0;
+  border-radius: 20px;
+  overflow: hidden;
+}
+
+.progress {
+  height: 100%;
+  width: 0;
+  border-radius: 20px;
+  transition: width 2s ease;
+}
+
+/* Colors */
+.html { background: #ff5722; }
+.css  { background: #2196f3; }
+.js   { background: #fbc02d; }
+
+/* Animation trigger */
+.skills.animate .html {
+  width: 90%;
+}
+
+.skills.animate .css {
+  width: 80%;
+}
+
+.skills.animate .js {
+  width: 70%;
+}
+/*mini project 5*/
+.section-container{
+     min-height: 100vh;
+  background: linear-gradient(135deg, #667eea, #764ba2);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  color: #fff;
+}
+.card-container {
+  display: flex;
+  gap: 25px;
+  flex-wrap: wrap;
+  justify-content: center;
+}
+
+/* Flip Card */
+.flip-card {
+  width: 220px;
+  height: 280px;
+  perspective: 1000px;
+}
+
+.flip-card-inner {
+  width: 100%;
+  height: 100%;
+  position: relative;
+  transform-style: preserve-3d;
+  transition: transform 0.8s ease;
+}
+
+/* Flip on hover */
+.flip-card:hover .flip-card-inner {
+  transform: rotateY(180deg);
+}
+
+/* Card Faces */
+.flip-card-front,
+.flip-card-back {
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  border-radius: 15px;
+  backface-visibility: hidden;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  padding: 20px;
+}
+
+/* Front */
+.flip-card-front {
+  background: rgba(255, 255, 255, 0.15);
+  backdrop-filter: blur(10px);
+  box-shadow: 0 8px 25px rgba(0,0,0,0.3);
+}
+
+/* Back */
+.flip-card-back {
+  background: #fff;
+  color: #333;
+  transform: rotateY(180deg);
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+  .flip-card {
+    width: 180px;
+    height: 240px;
+  }
+}
+
+/* mini project 6*/
+.header-container{
+    height: 100vh;
+  background: #111;
+  color: #fff;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+}
+.loader-container {
+  display: flex;
+  gap: 50px;
+  align-items: center;
+}
+
+/* 🔵 Circle Spinner */
+.circle {
+  width: 60px;
+  height: 60px;
+  border: 6px solid rgba(255,255,255,0.2);
+  border-top: 6px solid #fff;
+  border-radius: 50%;
+  animation: rotate 1s linear infinite;
+}
+
+/* 🔴 Dots Spinner */
+.dots span {
+  width: 12px;
+  height: 12px;
+  background: #fff;
+  border-radius: 50%;
+  display: inline-block;
+  margin: 0 4px;
+  animation: bounce 1.4s infinite both;
+}
+
+.dots span:nth-child(1) { animation-delay: -0.32s; }
+.dots span:nth-child(2) { animation-delay: -0.16s; }
+
+/* 🟦 Bars Spinner */
+.bars span {
+  width: 8px;
+  height: 30px;
+  background: #fff;
+  display: inline-block;
+  margin: 0 3px;
+  animation: stretch 1.2s infinite ease-in-out;
+}
+
+.bars span:nth-child(1) { animation-delay: -0.24s; }
+.bars span:nth-child(2) { animation-delay: -0.12s; }
+
+/* Animations */
+@keyframes rotate {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes bounce {
+  0%, 80%, 100% {
+    transform: scale(0);
+  }
+  40% {
+    transform: scale(1);
+  }
+}
+
+@keyframes stretch {
+  0%, 40%, 100% {
+    transform: scaleY(0.4);
+  }
+  20% {
+    transform: scaleY(1);
+  }
+}
+
+/* mini project 7 */
+.container1{
+    height: 100vh;
+  background: linear-gradient(135deg, #141e30, #243b55);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #fff;
+}
+.hero h1 {
+  font-size: 2.5rem;
+}
+
+/* Typewriter Effect */
+.typewriter {
+  display: inline-block;
+  overflow: hidden;
+  border-right: 3px solid #fff;
+  white-space: nowrap;
+  width: 0;
+  animation:
+    typing 3s steps(13, end) forwards,
+    blink 0.7s infinite;
+}
+
+/* Typing */
+@keyframes typing {
+  from { width: 0 }
+  to { width: 13ch }
+}
+
+/* Cursor Blink */
+@keyframes blink {
+  50% {
+    border-color: transparent;
+  }
+}
+
+/* mini project 8 */
+.container2{
+    min-height: 100vh;
+  background: #f4f6f8;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+}
+.card-container {
+  display: flex;
+  gap: 25px;
+  flex-wrap: wrap;
+  justify-content: center;
+}
+
+/* Card */
+.card {
+  width: 260px;
+  padding: 15px;
+  background: #fff;
+  border-radius: 12px;
+  box-shadow: 0 6px 18px rgba(0,0,0,0.1);
+}
+
+/* Skeleton Elements */
+.image {
+  height: 140px;
+  border-radius: 10px;
+  margin-bottom: 15px;
+}
+
+.text {
+  height: 14px;
+  border-radius: 6px;
+  margin-bottom: 10px;
+}
+
+.text.title {
+  height: 20px;
+  width: 70%;
+}
+
+.text.short {
+  width: 50%;
+}
+
+/* Shimmer Effect */
+.shimmer > div {
+  background: linear-gradient(
+    90deg,
+    #eeeeee 25%,
+    #f5f5f5 37%,
+    #eeeeee 63%
+  );
+  background-size: 400% 100%;
+  animation: shimmer 1.4s ease infinite;
+}
+
+@keyframes shimmer {
+  0% {
+    background-position: -400px 0;
+  }
+  100% {
+    background-position: 400px 0;
+  }
+}
+    </style>
+</head>
+<body>
+    <div class="container">
+    <h2>Progress Bar Animation</h2>
+
+    <div class="progress-container">
+      <div class="progress-bar">
+        <span>70%</span>
+      </div>
+    </div>
+  </div><hr>
+
+  <h1>Mini Project 2 : Responsive Landing Page Description: 
+    Build a landing page with animated buttons, transitions, and frosted effects. 
+    Features: 
+    • Use transform and transition for interactivity. 
+    • Apply filter for image enhancements.
+    • Add animated modals and tooltips. </h1>
+    <header class="header">
+    <h1>Creative Landing Page</h1>
+    <p>Modern UI using HTML & CSS only</p>
+    <button class="btn">Get Started</button>
+  </header>
+
+  <!-- Hero Section -->
+  <section class="hero">
+    <div class="glass-card">
+      <h2>Glassmorphism Design</h2>
+      <p>Frosted glass effects with CSS backdrop filters.</p>
+
+      <div class="tooltip">
+        Hover Me
+        <span class="tooltip-text">CSS Tooltip!</span>
+      </div>
+
+      <a href="#modal" class="btn secondary">Learn More</a>
+    </div>
+
+    <img src="https://images.unsplash.com/photo-1522202176988-66273c2fd55f"
+         alt="Hero Image">
+  </section>
+
+  <!-- Modal -->
+  <div id="modal" class="modal">
+    <div class="modal-content">
+      <a href="#" class="close">&times;</a>
+      <h2>Animated Modal</h2>
+      <p>This modal opens and closes using pure CSS.</p>
+    </div>
+  </div><hr>
+
+  <h1>Mini Project 3 : Button Hover Effects Description: 
+    Create buttons with hover effects (scaling and color changes). 
+    Features: 
+     Use transition for smooth effects. 
+     Add transform: scale() for interactivity. </h1>
+
+<button type="button" class="btn btn-primary">Primary</button>
+<button type="button" class="btn btn-secondary">Secondary</button>
+<button type="button" class="btn btn-danger">Danger</button>
+<button type="button" class="btn btn-warning">Warning</button></hr>
+
+<h1>Mini Project 4 : Animated Skill Bars 
+     Description: Display skill levels (like HTML, CSS, JS) as animated progress bars when the section scrolls into view.  
+     Features:  
+      Use @keyframes and width animation.  
+      Use transition for smooth progress effect.  
+      Trigger animation on scroll using JavaScript or :has() in modern CSS.  </h1>
+      <section class="skills" id="skills">
+    <h2>My Skills</h2>
+
+    <div class="skill">
+      <span>HTML</span>
+      <div class="bar">
+        <div class="progress html"></div>
+      </div>
+    </div>
+
+    <div class="skill">
+      <span>CSS</span>
+      <div class="bar">
+        <div class="progress css"></div>
+      </div>
+    </div>
+
+    <div class="skill">
+      <span>JavaScript</span>
+      <div class="bar">
+        <div class="progress js"></div>
+      </div>
+    </div>
+  </section>
+  <script src="script.js"></script><hr>
+
+
+ <h1> Mini Project 5 : Flip Card Animation 
+   Description: Create cards that flip on hover to reveal back side content.  
+   Features:   Use transform: rotateY(180deg) for flip. 
+               Use perspective for 3D feel. 
+               Animate with transition. </h1>
+              
+
+<section class="section-container">
+<h2 class="title">Flip Card Animation</h2>
+  <div class="card-container">
+
+    <div class="flip-card">
+      <div class="flip-card-inner">
+
+        <div class="flip-card-front">
+          <h3>HTML</h3>
+        </div>
+
+        <div class="flip-card-back">
+          <h3>HTML</h3>
+          <p>Structure of web pages</p>
+        </div>
+
+      </div>
+    </div>
+
+    <div class="flip-card">
+      <div class="flip-card-inner">
+
+        <div class="flip-card-front">
+          <h3>CSS</h3>
+        </div>
+
+        <div class="flip-card-back">
+          <h3>CSS</h3>
+          <p>Styling and layout</p>
+        </div>
+
+      </div>
+    </div>
+
+    <div class="flip-card">
+      <div class="flip-card-inner">
+
+        <div class="flip-card-front">
+          <h3>JavaScript</h3>
+        </div>
+
+        <div class="flip-card-back">
+          <h3>JavaScript</h3>
+          <p>Interactivity & logic</p>
+        </div>
+
+      </div>
+    </div>
+
+  </div>
+  </section><hr>
+ 
+<h1>Mini Project 6 : Animated Loading Spinner
+Description: Build a custom animated loader using only CSS.
+Features:
+ Use @keyframes rotate.
+ transform: rotate() with infinite animation.
+ Try different shapes: circle, dots, bars.</h1>
+
+<header class="header-container">
+<h2>Animated Loading Spinners</h2>
+
+  <div class="loader-container">
+
+    <!-- Circle Spinner -->
+    <div class="spinner circle"></div>
+
+    <!-- Dots Spinner -->
+    <div class="spinner dots">
+      <span></span>
+      <span></span>
+      <span></span>
+    </div>
+
+    <!-- Bars Spinner -->
+    <div class="spinner bars">
+      <span></span>
+      <span></span>
+      <span></span>
+    </div>
+ </div>
+  </header><hr>
+
+  <h1>Mini Project 7: Text Typing Animation  
+    Description: Create a hero section with a typewriter effect for dynamic text.  
+    Features: 
+      Use @keyframes or JS typing effect.  
+      Include blinking cursor animation.  
+      Use animation-delay for character-by-character typing.  </h1>
+
+
+     <div class="container1">
+
+     <section class="hero">
+    <h1>Hello, I'm a <span class="typewriter">Web Developer</span></h1>
+  </section>
+  </div> <hr> 
+
+
+  <h1>Mini Project 8: Shimmer Effect on Cards
+Description: Display placeholder cards with shimmer effect for loading UI.
+Features:
+ Use @keyframes shimmer with background-position.
+ Add linear-gradient() for light beam illusion.
+ Works as skeleton loader.</h1>
+
+<div class="container2">
+
+<h2>Loading Cards...</h2>
+
+  <div class="card-container">
+
+    <div class="card shimmer">
+      <div class="image"></div>
+      <div class="text title"></div>
+      <div class="text"></div>
+      <div class="text short"></div>
+    </div>
+
+    <div class="card shimmer">
+      <div class="image"></div>
+      <div class="text title"></div>
+      <div class="text"></div>
+      <div class="text short"></div>
+    </div>
+
+    <div class="card shimmer">
+      <div class="image"></div>
+      <div class="text title"></div>
+      <div class="text"></div>
+      <div class="text short"></div>
+    </div>
+
+  </div>
+  </div>
+
+
+</body>
+</html>
